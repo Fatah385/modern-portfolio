@@ -5,11 +5,11 @@ import Skills from "@/components/sections/skills/Skills";
 
 export default function Home() {
   return (
-    <>
+    <div id="home">
       <Hero />
       <Skills />
       <Projects />
       <Contact />
-    </>
+    </div>
   );
 }

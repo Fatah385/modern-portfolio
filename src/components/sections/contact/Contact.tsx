@@ -61,7 +61,7 @@ export default function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6 py-24 flex gap-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 px-4">
-        <h2 className="text-2xl md:text-3xl font-bold mb-10 order-1">
+        <h2 className="text-2xl md:text-3xl font-bold mb-10 order-1 text-center md:text-left">
           Contact
           <span className="text-emerald-400">.</span>
         </h2>

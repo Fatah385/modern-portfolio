@@ -20,7 +20,7 @@ function SkillCard({
 export default function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl px-6 py-24">
-      <h2 className="text-2xl md:text-3xl font-bold mb-10 md:text-center">
+      <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">
         Skills<span className="text-emerald-400">.</span>
       </h2>
       <div className="flex flex-wrap gap-3 justify-center">

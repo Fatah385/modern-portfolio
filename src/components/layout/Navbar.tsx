@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type NavbarProps = {
   title: string;
@@ -15,12 +15,34 @@ const navItems: NavbarProps[] = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        open &&
+        menuRef.current &&
+        !menuRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur">
       <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
         <h1 className="text-xl font-semibold text-emerald-400">
-          Yahya.<span className=" text-zinc-100">Alfth</span>
+          <a href="#home">
+            {" "}
+            Yahya.<span className=" text-zinc-100">Alfth</span>
+          </a>
         </h1>
 
         {/* Desktop Nav */}
@@ -32,33 +54,35 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Mobile Nav */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden text-white rounded-full hover:bg-emerald-400"
-          onClick={() => setOpen((prev) => !prev)}
-        >
-          {open ? <X /> : <Menu />}
-        </Button>
+        <div className="md:hidden relative" ref={menuRef}>
+          {/* Mobile Nav */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden text-white rounded-full hover:bg-emerald-400"
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            {open ? <X /> : <Menu />}
+          </Button>
 
-        {/* Mobile Menu */}
-        {open && (
-          <div className="md:hidden fixed right-0 top-17 rounded-l-md border-t border-zinc-800 bg-zinc-900">
-            <nav className="flex flex-col py-4 px-6 gap-3">
-              {navItems.map((item) => (
-                <Button
-                  key={item.title}
-                  variant="link"
-                  className="text-zinc-100"
-                  onClick={() => setOpen((prev) => !prev)}
-                >
-                  <a href={item.href}>{item.title}</a>
-                </Button>
-              ))}
-            </nav>
-          </div>
-        )}
+          {/* Mobile Menu */}
+          {open && (
+            <div className="md:hidden fixed right-0 top-17 rounded-l-md border-t border-zinc-800 bg-zinc-900">
+              <nav className="flex flex-col py-4 px-6 gap-3">
+                {navItems.map((item) => (
+                  <Button
+                    key={item.title}
+                    variant="link"
+                    className="text-zinc-100"
+                    onClick={() => setOpen(false)}
+                  >
+                    <a href={item.href}>{item.title}</a>
+                  </Button>
+                ))}
+              </nav>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

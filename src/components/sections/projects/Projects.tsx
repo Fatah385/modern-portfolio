@@ -6,7 +6,7 @@ export default function Projects() {
     <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
       <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">
         Projects
-        <span className="text-emerald-500">,</span>
+        <span className="text-emerald-500">.</span>
       </h2>
 
       <div className="grid gap-6 md:grid-cols-2">
